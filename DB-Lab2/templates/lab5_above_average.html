@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>F2.1 Above the Average</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>F2.1 — Above the Average</h3>
+        <a href="{{ url_for('list_books') }}" class="btn btn-dark">Back to Catalogue</a>
+    </div>
+    <table class="table table-bordered table-striped bg-white text-center">
+        <thead class="table-dark">
+            <tr><th>Title</th><th>Price ($)</th><th>Library Avg Price ($)</th></tr>
+        </thead>
+        <tbody>
+            {% for b in books %}
+            <tr><td>{{ b.title }}</td><td>${{ b.price }}</td><td>${{ b.avg_library_price }}</td></tr>
+            {% else %}
+            <tr><td colspan="3">No books above average.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
